@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Aisha</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="For Aisha">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A page-by-page love letter from Jonathan to Aisha. It opens on New Year fireworks over an Abu Dhabi skyline. Letters fly across a map between Abu Dhabi and Trivandrum, a gift opens, and a falling market graph turns upward. Animated long-distance relationship keepsake.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6eef7;--ink:#2b1a45;--land:#b9a6cf;--rose:#c93464;--gold:#a86a00;--up:#127a55;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17102e;--ink:#f7ecf6;--land:#54457c;--rose:#ff7fa5;--gold:#ffc65c;--up:#55dca5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17102e;--ink:#f7ecf6;--land:#54457c;--rose:#ff7fa5;--gold:#ffc65c;--up:#55dca5;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}html{-webkit-text-size-adjust:100%}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:300 clamp(17px,2.3vw,21px)/1.65 Fraunces,Georgia,serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;height:100%;display:flex;flex-direction:column}
+#page{flex:1;overflow-y:auto;display:flex;padding:20px 24px}
+.t{margin:auto;max-width:34em;text-align:center;text-shadow:0 0 12px var(--bg),0 0 6px var(--bg),0 0 3px var(--bg)}
+.low{margin-bottom:0;font-size:.88em}.low h1{font-size:clamp(24px,5vw,40px)}
+.cover{margin-top:5vh;color:#fff4fb;text-shadow:0 2px 14px #0b0724}.cover h1{font-size:clamp(30px,6vw,54px)}.cover p{font-size:.94em}
+h1{font-weight:600;font-size:clamp(28px,5.5vw,46px);line-height:1.15;margin:0 0 .5em}
+p{margin:0 0 .8em}
+.sign{font:600 2.4em Caveat,cursive;color:var(--rose)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 20px 16px}
+button{font:600 16px Fraunces,Georgia,serif;border:1.5px solid var(--rose);border-radius:99px;padding:10px 22px;background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--rose);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#dots{font-size:14px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<div id="page" aria-live="polite"></div>
+<nav><button id="back">Back</button><span id="dots"></span><button id="next" class="go">Next</button></nav>
+</main>
+<script>
+const P=[
+{s:'city',h:'Happy New Year to my special forever soulmate',b:[]},
+{s:'map',low:1,h:'Ever since we met by chance',b:['I couldn’t stop thinking about how colorful and beautiful your soul is. It drew me so close that no physical distance could ever keep us apart.','From the very beginning, all I wanted was to make you happy. That simple goal is what brought me closer, until I felt your warmth and moved into the homely presence of your comfort and love.']},
+{s:'gift',h:'The best gift I could ask for',b:['Christmas, birthdays and every celebration combined could never amount to the happiness your smile gives me.'],open:['So if you’re smiling right now, I’ve just been given my present. Keep it coming. I’ll never get tired of it.']},
+{s:'soul',h:'My first resolution',b:['I will make sure nothing gets in the way of your happiness.','I will protect your peace, especially on the days when the world is loud.','I will look after your sweetness, so it never has to harden.','And may this year bring great abundance to us: more laughter, more patience, more understanding, and more days that bring us closer.']},
+{s:'down',h:'It hasn’t been easy',b:['This past year was rough. We’re both experiencing new things, and some of them scare us, some of them confuse us.','Without knowing it, we’ve hurt each other through all the miscommunication. A message read the wrong way. A silence that meant “I’m tired” but sounded like “I don’t care.”']},
+{s:'up',h:'But we’re going to make it',b:['We’re going to figure it all out. We’re strong, and we can overcome these misunderstandings, because our love is above all of this.','We’ll ask before we assume. We’ll listen before we defend. And when it’s hard, it will be us against the problem, never me against you.']},
+{s:'heart',h:'Forever',b:['There’s nothing more in this world that I could ask for that would equal your love, your patience and your care with me. I seek always to be a better man for you, and I love you as you are. I will always be here, no matter what hardships we face. I’m forever yours.'],sign:'Jonathan-Aisha'}];
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d');
+let i=0,W,H,opened=0,since=0,T=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+function render(){const p=P[i];since=T;
+$('page').innerHTML=`<div class="t${p.low?' low':''}${p.s=='city'?' cover':''}"><h1>${p.h}</h1>${p.b.map(x=>`<p>${x}</p>`).join('')}${p.s=='gift'?(opened?`<p>${p.open[0]}</p>`:'<button id="gift">Open your gift</button>'):''}${p.sign?`<p class="sign">${p.sign}</p>`:''}</div>`;
+if($('gift'))$('gift').onclick=()=>{opened=1;render()};
+$('page').scrollTop=0;$('dots').textContent=`${i+1} of ${P.length}`;
+$('back').style.visibility=i?'visible':'hidden';
+$('next').textContent=i==P.length-1?'Read again':p.s=='down'?'Turn it around':p.s=='city'?'Open':'Next'}
+function go(n){i=(n+P.length)%P.length;if(!i)opened=0;render()}
+$('next').onclick=()=>go(i+1);$('back').onclick=()=>go(i-1);
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft'&&i)go(i-1)});
+$('page').onclick=e=>{if(P[i].s=='down'&&e.target.tagName!='BUTTON')go(i+1)};
+const land=[
+[[25,32],[34,31],[33,28],[37,22],[43,12],[51,12],[48,5],[40,-4],[39,-10],[25,-10]],
+[[35,30],[39,22],[43,13],[52,17],[60,22],[57,26],[54,24],[51,24],[50,30],[48,30]],
+[[25,37],[36,36],[35,32],[48,30],[57,27],[67,25],[72,21],[73,16],[75,12],[76.3,9],[77.5,8],[80,10],[80,15],[87,21],[91,22],[98,16],[98,8],[104,1],[109,12],[108,21],[115,23],[115,48],[25,48]],
+[[80,10],[82,7],[80,6]]];
+function inside(x,y){return land.some(q=>{let c=false;for(let a=0,b=q.length-1;a<q.length;b=a++){const[x1,y1]=q[a],[x2,y2]=q[b];if((y1>y)!=(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)c=!c}return c})}
+const dots=[];for(let x=25;x<=110;x+=1.1)for(let y=-10;y<=45;y+=1.1)if(inside(x,y))dots.push([x,y]);
+let col={};
+function heart(x,y,r){g.beginPath();g.moveTo(x,y+r*.8);g.bezierCurveTo(x-r*1.6,y-r*.2,x-r*.7,y-r*1.3,x,y-r*.4);g.bezierCurveTo(x+r*.7,y-r*1.3,x+r*1.6,y-r*.2,x,y+r*.8);g.fill()}
+function mail(x,y,c){g.fillStyle=col.bg;g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.rect(x-13,y-9,26,18);g.fill();g.stroke();g.beginPath();g.moveTo(x-13,y-9);g.lineTo(x,y+2);g.lineTo(x+13,y-9);g.stroke()}
+function skyline(t){const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0b0724');sky.addColorStop(.65,'#35195c');sky.addColorStop(1,'#a3466f');g.fillStyle=sky;g.fillRect(0,0,W,H);
+for(let n=0;n<7;n++){const u=(t*.45+n*.37)%1.6,x=W*(.1+(n*.618)%.8),y=H*(.14+(n*.271)%.34),c=['#ffc65c','#ff7fa5','#55dca5','#b9a0ff'][n%4];if(u>1.2)continue;g.fillStyle=c;g.globalAlpha=Math.max(0,1-u/1.2);const r=Math.min(W,H)*.17*Math.sqrt(u);for(let a=0;a<28;a++){const q=a*.2244,d=r*(a%2?1:.65);g.beginPath();g.arc(x+Math.cos(q)*d,y+Math.sin(q)*d+u*u*18,2.2,0,7);g.fill()}}
+g.globalAlpha=1;const k=Math.min(W/400,H*.45/190),base=H-110;g.save();g.translate(W/2-200*k,base);g.scale(k,k);
+const shape=d=>g.fill(new Path2D(d));g.fillStyle='#120b2b';
+shape('M14 0V-44H8L17-62L26-44H20V0ZM30 0V-40Q55-82 80-40V0ZM78 0V-28Q92-52 106-28V0ZM108 0V-66H102L111-84L120-66H114V0Z');
+shape('M140 0Q136-100 160-150Q166-90 162 0ZM166 0Q162-120 190-185Q198-100 190 0ZM196 0Q194-90 214-130Q222-70 216 0Z');
+shape('M232 0Q236-70 254-128L278-120Q262-60 264 0ZM286 0V-140H310V0Z');
+g.beginPath();g.arc(350,-40,40,0,7);g.fill();shape('M-400 0H800V200H-400Z');
+g.fillStyle='#ffd98a';for(let n=0;n<60;n++){const x=[150,178,205,250,298][n%5]+(n%3)*4-4,y=-8-Math.floor(n/5)*7;g.fillRect(x,y,2,2.5)}g.restore()}
+const scene={
+city:skyline,
+map(t){const k=Math.min(W/38,H/48),X=l=>W/2+(l-65.5)*k,Y=a=>H*.24-(a-17)*k;
+g.fillStyle=col.land;dots.forEach(([x,y])=>{g.beginPath();g.arc(X(x),Y(y),k*.33,0,7);g.fill()});
+const A=[X(54.4),Y(24.5)],B=[X(76.9),Y(8.5)],C=[(A[0]+B[0])/2+k*5,(A[1]+B[1])/2-k*9];
+g.strokeStyle=col.rose;g.lineWidth=1.5;g.setLineDash([5,6]);g.beginPath();g.moveTo(...A);g.quadraticCurveTo(...C,...B);g.stroke();g.setLineDash([]);
+[0,.5,1,1.5].forEach(o=>{let u=(t*.22+o)%2;const back=u>1;if(back)u=2-u;mail(...[0,1].map(j=>(1-u)**2*A[j]+2*u*(1-u)*C[j]+u*u*B[j]),back?col.gold:col.rose)});
+g.font='600 22px Caveat,cursive';g.textAlign='center';
+[[A,'Abu Dhabi',-18],[B,'Trivandrum',30]].forEach(([q,n,dy])=>{g.fillStyle=col.rose;heart(q[0],q[1],8);g.fillStyle=col.ink;g.fillText(n,q[0],q[1]+dy)})},
+soul(t){['rose','gold','up','land','rose','gold'].forEach((c,n)=>{const x=W*(.5+.45*Math.sin(t*.13+n*2.1)),y=H*(.5+.42*Math.cos(t*.1+n*1.3)),r=Math.max(W,H)*.2,f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,col[c]+'55');f.addColorStop(1,col[c]+'00');g.fillStyle=f;g.fillRect(0,0,W,H)})},
+home(t){scene.soul(t*.4);const x=W/2,y=H-90,s=Math.min(W,H)*.1;g.globalAlpha=.45;g.fillStyle=col.land;g.fillRect(x-s,y-s,2*s,s*1.4);g.beginPath();g.moveTo(x-s*1.3,y-s);g.lineTo(x,y-s*2);g.lineTo(x+s*1.3,y-s);g.fill();g.globalAlpha=.7+.2*Math.sin(t*2);g.fillStyle=col.gold;g.fillRect(x-s*.35,y-s*.6,s*.7,s*.7);g.globalAlpha=1},
+gift(t){scene.soul(t*.5);if(opened)scene.heart(t)},
+heart(t){g.fillStyle=col.rose;g.globalAlpha=.4;for(let n=0;n<26;n++){const y=H-((t*(25+n%5*9)+n*97)%(H+40));heart((n*137.5)%W+Math.sin(t+n)*14,y,5+n%4*2)}g.globalAlpha=1},
+down(t){chart(t,false)},up(t){chart(t,true)}};
+function chart(t,up){const n=40,c=up?col.up:col.rose,grow=still?1:Math.min(1,(t-since/1000)/3);
+g.strokeStyle=g.fillStyle=c;g.globalAlpha=.4;g.lineWidth=2;let prev;
+for(let k=0;k<=n*grow;k++){const f=k/n,v=(up?.12+.75*f*f:.85-.7*f)+Math.sin(k*1.9)*.04+Math.sin(k*.7+t)*.02,x=f*W,y=H*(.93-v*.85);
+if(prev){g.beginPath();g.moveTo(...prev);g.lineTo(x,y);g.stroke();g.fillRect(x-4,Math.min(y,prev[1]),8,Math.abs(y-prev[1])+6)}prev=[x,y]}
+g.globalAlpha=1}
+function frame(ms){T=ms;const s=getComputedStyle(document.documentElement);['bg','ink','land','rose','gold','up'].forEach(n=>col[n]=s.getPropertyValue('--'+n).trim());
+g.clearRect(0,0,W,H);scene[P[i].s](still?3:ms/1000);requestAnimationFrame(frame)}
+render();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
